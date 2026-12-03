@@ -34,6 +34,16 @@ async function arrancar() {
   document.getElementById('boton-anadir').addEventListener('click', () => irA('nuevo'));
 
   iniciarRutas();
+  registrarServiceWorker();
+}
+
+// Instala el service worker (sw.js) para que la app funcione sin internet.
+function registrarServiceWorker() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch((error) => {
+      console.warn('No se pudo activar el modo sin conexión:', error);
+    });
+  }
 }
 
 arrancar();

@@ -422,3 +422,15 @@ textarea.entrada {
   min-height: 36px;
   font-size: 0.95rem;
 }
+
+/* Logo pixel art: "pixelated" mantiene los bordes nítidos al agrandarlo */
+.barra-superior__titulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  image-rendering: pixelated;
+  border-radius: 6px;
+}
