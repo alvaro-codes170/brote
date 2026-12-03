@@ -10,6 +10,7 @@ desktop.ini
 
 # Dependencias y compilados (los usaremos en la Fase 4)
 node_modules/
+www/
 android/app/build/
 
 # Copias de seguridad de datos exportadas (son personales)

@@ -1,0 +1,13 @@
+{
+  "appId": "app.brote.habitos",
+  "appName": "Brote",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#f4f6f1"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#2f8f46"
+    }
+  }
+}
