@@ -15,3 +15,4 @@ android/app/build/
 
 # Copias de seguridad de datos exportadas (son personales)
 brote-copia-*.json
+android/.idea/

@@ -5,7 +5,8 @@ import * as estado from '../datos/estado.js';
 import { crearHabito, CATEGORIAS, PALETA, colorCss } from '../datos/modelo.js';
 import { hoy, DIAS_INICIAL, DIAS_LARGOS } from '../logica/fechas.js';
 import { ICONOS, escapar } from './iconos.js';
-import { confirmar } from './dialogos.js';
+import { confirmar, avisar } from './dialogos.js';
+import { probarAviso } from './recordatorios.js';
 import { registrarPantalla, volver } from './rutas.js';
 import { esNativo } from '../plataforma.js';
 
@@ -156,6 +157,10 @@ function mostrar(id) {
               </label>`).join('')}
           </div>
           <span class="campo__error" data-error="recordatorio"></span>
+          ${esNativo() ? `
+            <button class="boton boton--texto" type="button" data-accion="probar-aviso">Probar aviso</button>
+            <p class="campo__ayuda">Comprueba los permisos y manda una notificación de prueba en 10 segundos.
+              Los cambios de hora se aplican al pulsar Guardar.</p>` : ''}
         </div>
       </fieldset>
 
@@ -194,6 +199,7 @@ function mostrar(id) {
   seccion.onclick = async (e) => {
     const accion = e.target.closest('[data-accion]')?.dataset.accion;
     if (accion === 'volver') volver();
+    if (accion === 'probar-aviso') avisar('Prueba de aviso', await probarAviso());
     if (accion === 'archivar') {
       estado.cambiar((d) => {
         const x = d.habitos.find((y) => y.id === existente.id);

@@ -10,6 +10,7 @@
 import * as estado from '../datos/estado.js';
 import { complemento, esNativo } from '../plataforma.js';
 import { irA } from './rutas.js';
+import { mostrarAviso } from './avisos.js';
 
 let firmaAnterior = '';
 
@@ -34,7 +35,10 @@ function reprogramarSiCambia(datos) {
     .map((h) => [h.id, h.nombre, h.pregunta, h.recordatorio]));
   if (firma === firmaAnterior) return;
   firmaAnterior = firma;
-  reprogramar(datos).catch((error) => console.warn('No se pudieron programar los recordatorios:', error));
+  reprogramar(datos).catch((error) => {
+    console.warn('No se pudieron programar los recordatorios:', error);
+    mostrarAviso('No se pudieron programar los recordatorios: ' + (error?.message || error));
+  });
 }
 
 async function reprogramar(datos) {
@@ -69,6 +73,47 @@ async function reprogramar(datos) {
     }
   }
   if (lista.length) await notificaciones.schedule({ notifications: lista });
+  return lista.length;
+}
+
+const ID_PRUEBA = 2000000000;   // fuera del rango de los ids de los hábitos
+
+/**
+ * Botón "Probar aviso": comprueba los permisos, vuelve a programar todos los
+ * recordatorios y lanza una notificación de prueba dentro de 10 segundos.
+ * Devuelve un texto con lo que ha pasado, para enseñarlo en pantalla.
+ */
+export async function probarAviso() {
+  const notificaciones = complemento('LocalNotifications');
+  if (!notificaciones) return 'Las notificaciones solo funcionan en la app Android.';
+  try {
+    let permiso = await notificaciones.checkPermissions();
+    if (permiso.display !== 'granted') permiso = await notificaciones.requestPermissions();
+    if (permiso.display !== 'granted') {
+      return 'Brote no tiene permiso para mostrar notificaciones. Actívalo en Ajustes del móvil → Aplicaciones → Brote → Notificaciones y vuelve a probar.';
+    }
+    let exactas = 'granted';
+    try { exactas = (await notificaciones.checkExactNotificationSetting()).exact_alarm; } catch { /* no disponible */ }
+
+    // reprogramar() borra todas las pendientes, así que la de prueba va después
+    const programados = (await reprogramar(estado.obtener())) || 0;
+    await notificaciones.schedule({ notifications: [{
+      id: ID_PRUEBA,
+      title: 'Brote 🌱',
+      body: '¡Las notificaciones funcionan!',
+      schedule: { at: new Date(Date.now() + 10_000), allowWhileIdle: true },
+    }] });
+
+    let texto = 'Sal de la app y espera 10 segundos: debería llegar un aviso.\n\n'
+      + `Recordatorios programados ahora mismo: ${programados}.`;
+    if (exactas !== 'granted') {
+      texto += '\n\nEl móvil no deja usar "alarmas exactas", así que los avisos pueden llegar con retraso. '
+        + 'Actívalo en Ajustes → Aplicaciones → Brote → Alarmas y recordatorios.';
+    }
+    return texto;
+  } catch (error) {
+    return 'Error al programar la notificación: ' + (error?.message || error);
+  }
 }
 
 /** Convierte el id de texto de un hábito en un número (las notificaciones necesitan ids numéricos). */

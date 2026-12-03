@@ -110,6 +110,7 @@
 .dialogo__texto {
   margin: 0 0 12px;
   color: var(--texto-suave);
+  white-space: pre-line;   /* respeta los saltos de línea (\n) del mensaje */
 }
 
 .dialogo__botones {

@@ -11,7 +11,7 @@
 //
 // Si cambias la lista de archivos, sube VERSION para limpiar copias antiguas.
 
-const VERSION = 'brote-v4';
+const VERSION = 'brote-v5';
 
 // Archivos que se guardan nada más instalar, para que funcione sin conexión desde el principio.
 const ARCHIVOS = [
