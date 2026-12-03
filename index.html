@@ -47,27 +47,8 @@
   </header>
 
   <!-- ===== Contenido principal ===== -->
-  <main class="contenido" id="pantalla-habitos">
-
-    <!--
-      EJEMPLO TEMPORAL: estas dos tarjetas son de prueba, para ver los colores
-      en modo claro y oscuro. En el paso 5 las generará JavaScript a partir de tus datos.
-    -->
-    <article class="tarjeta tarjeta-habito" style="--color-habito: var(--paleta-azul)">
-      <span class="anillo-ejemplo" aria-hidden="true"></span>
-      <span class="tarjeta-habito__nombre">Madrugar</span>
-    </article>
-
-    <article class="tarjeta tarjeta-habito" style="--color-habito: var(--paleta-rosa)">
-      <span class="anillo-ejemplo" aria-hidden="true"></span>
-      <span class="tarjeta-habito__nombre">Meditar</span>
-    </article>
-
-    <p class="aviso-vacio">
-      Aquí aparecerán tus hábitos.<br>
-      Pulsa <strong>+</strong> para crear el primero.
-    </p>
-  </main>
+  <!-- La lista la dibuja js/ui/pantalla-habitos.js -->
+  <main class="contenido" id="pantalla-habitos"></main>
 
   <!-- type="module" permite usar import/export entre archivos JS -->
   <script type="module" src="js/app.js"></script>

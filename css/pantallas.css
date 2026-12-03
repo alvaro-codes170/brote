@@ -35,11 +35,143 @@
   gap: var(--hueco);
   max-width: 600px;
   margin: 0 auto;
-  padding: var(--hueco);
+  padding: 0 var(--hueco) var(--hueco);
 }
 
 .aviso-vacio {
-  margin: 32px 16px;
+  margin: 32px 16px 16px;
   text-align: center;
   color: var(--texto-suave);
+}
+
+/* =========================================================
+   Lista de hábitos
+   =========================================================
+   Cabecera y tarjetas comparten las mismas columnas:
+   [nombre ocupa lo que sobra] [día] [día] [día] [día] [día]   */
+.contenido {
+  --ancho-celda: 50px;
+}
+
+@media (max-width: 360px) {
+  .contenido { --ancho-celda: 44px; }
+}
+
+.cabecera-dias,
+.tarjeta-habito {
+  display: grid;
+  grid-template-columns: 1fr repeat(5, var(--ancho-celda));
+  align-items: center;
+}
+
+.cabecera-dias {
+  position: sticky;
+  top: var(--alto-barra);
+  z-index: 5;
+  padding: 10px 0 6px;
+  background: var(--fondo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+.cabecera-dias__titulo {
+  padding-left: 12px;
+  font-size: 0.85rem;
+}
+
+.cabecera-dias__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.cabecera-dias__dia.es-hoy {
+  color: var(--texto);
+}
+
+/* ---- Tarjeta de un hábito ---- */
+.tarjeta-habito {
+  min-height: 56px;
+}
+
+.tarjeta-habito.es-archivado {
+  opacity: 0.6;
+}
+
+.tarjeta-habito__titulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;          /* permite que el nombre se recorte con "…" */
+  height: 100%;
+  padding: 0 2px 0 10px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tarjeta-habito__nombre {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;     /* como mucho 2 líneas; si no cabe, acaba en "…" */
+  color: var(--color-habito);
+  font-size: 1rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Casillas de los días ---- */
+.celda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;   /* sin retraso al tocar en el móvil */
+}
+
+.celda:active {
+  background: var(--superficie-alta);
+}
+
+.celda--hecha      { color: var(--color-habito); }
+.celda--parcial    { color: var(--texto-suave); }
+.celda--vacia      { color: var(--texto-tenue); }
+.celda--justificada { color: color-mix(in srgb, var(--color-habito) 55%, transparent); }
+
+.celda .icono {
+  width: 26px;
+  height: 26px;
+}
+
+.celda__numero {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.celda__unidad {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Modo ordenar: flechas en lugar de días */
+.ordenar {
+  grid-column: 2 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 4px;
 }
