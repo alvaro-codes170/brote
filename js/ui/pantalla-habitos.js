@@ -2,16 +2,15 @@
 // pantalla-habitos.js — la pantalla principal (lista de hábitos)
 // =========================================================
 import * as estado from '../datos/estado.js';
-import { colorCss, JUSTIFICADO } from '../datos/modelo.js';
+import { colorCss } from '../datos/modelo.js';
 import { hoy, ultimosDias, DIAS_CORTOS, diaSemana, numeroDia, formatoLargo } from '../logica/fechas.js';
 import { estaProgramado } from '../logica/frecuencia.js';
 import { valorDelDia, estaCumplido, gradoCumplimiento, esJustificado, formatoCantidad } from '../logica/cumplimiento.js';
 import { ICONOS, escapar } from './iconos.js';
 import { anilloSvg } from './anillo.js';
-import { pedirCantidad } from './dialogos.js';
+import { tocarDia, alternarJustificado, detectarPulsacionLarga } from './marcar.js';
 
 const NUM_DIAS = 5;              // columnas de días (hoy a la izquierda)
-const DURACION_PULSACION = 500;  // ms para que un toque cuente como "pulsación larga"
 
 let contenedor;
 // Opciones de vista que cambian otros módulos (menú, ordenar…)
@@ -21,13 +20,15 @@ export const vista = { ordenando: false, verArchivados: false };
 export const enganches = {
   puntuacion: () => 0,           // la pone el paso 11
   alPulsarHabito: () => {},      // abrir la ficha / editar
-  alMarcar: () => {},            // la usará el juego (+XP animado)
 };
 
 export function iniciarPantallaHabitos() {
   contenedor = document.getElementById('pantalla-habitos');
   contenedor.addEventListener('click', alHacerClic);
-  prepararPulsacionLarga();
+  acabaDeHaberPulsacionLarga = detectarPulsacionLarga(contenedor, '.celda', (celda) => {
+    const habito = estado.obtener().habitos.find((h) => h.id === celda.closest('.tarjeta-habito').dataset.id);
+    alternarJustificado(habito, celda.dataset.fecha);
+  });
   estado.alCambiar(dibujar);
   // Al volver a la app (p. ej. al día siguiente), redibujar con la fecha nueva.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) dibujar(); });
@@ -126,7 +127,7 @@ function celda(datos, habito, clave) {
 // ---------------------------------------------------------
 // Tocar celdas
 // ---------------------------------------------------------
-let ultimaPulsacionLarga = 0;
+let acabaDeHaberPulsacionLarga = () => false;
 
 async function alHacerClic(evento) {
   const boton = evento.target.closest('[data-accion]');
@@ -137,8 +138,8 @@ async function alHacerClic(evento) {
 
   if (accion === 'celda') {
     // Si acaba de haber una pulsación larga, ignorar el "clic" que viene detrás.
-    if (Date.now() - ultimaPulsacionLarga < 600) return;
-    await tocarCelda(habito, boton.dataset.fecha, boton);
+    if (acabaDeHaberPulsacionLarga()) return;
+    await tocarDia(habito, boton.dataset.fecha, boton);
   } else if (accion === 'abrir') {
     enganches.alPulsarHabito(habito);
   } else if (accion === 'subir' || accion === 'bajar') {
@@ -150,73 +151,6 @@ async function alHacerClic(evento) {
     const { cargarEjemplos } = await import('./menu-principal.js');
     cargarEjemplos();
   }
-}
-
-/** Un toque: Sí/No alterna ✓/✗; medible abre la ventanita de cantidad. */
-async function tocarCelda(habito, clave, botonCelda) {
-  const valorAntes = valorDelDia(estado.obtener(), habito, clave);
-
-  if (habito.tipo === 'sino') {
-    guardarValor(habito, clave, valorAntes === 1 ? undefined : 1);
-  } else {
-    const respuesta = await pedirCantidad({
-      titulo: habito.nombre,
-      subtitulo: formatoLargo(clave),
-      unidad: habito.unidad,
-      valorActual: valorAntes,
-      colorCss: colorCss(habito.color),
-    });
-    if (!respuesta) return;
-    if (respuesta.accion === 'guardar') guardarValor(habito, clave, respuesta.cantidad);
-    if (respuesta.accion === 'borrar') guardarValor(habito, clave, undefined);
-    if (respuesta.accion === 'justificar') guardarValor(habito, clave, JUSTIFICADO);
-  }
-
-  const valorDespues = valorDelDia(estado.obtener(), habito, clave);
-  enganches.alMarcar(habito, clave, valorAntes, valorDespues, botonCelda);
-}
-
-/** Guarda (o borra, si valor es undefined) lo que se hizo un día. */
-export function guardarValor(habito, clave, valor) {
-  estado.cambiar((d) => {
-    d.registros[habito.id] ??= {};
-    if (valor === undefined) delete d.registros[habito.id][clave];
-    else d.registros[habito.id][clave] = valor;
-  });
-}
-
-/**
- * Pulsación larga en una celda = marcar/desmarcar como "justificado"
- * (enfermo, viaje…). Ese día no cuenta ni a favor ni en contra.
- */
-function prepararPulsacionLarga() {
-  let temporizador = null;
-  let inicioX = 0;
-  let inicioY = 0;
-  const cancelar = () => { clearTimeout(temporizador); temporizador = null; };
-
-  contenedor.addEventListener('pointerdown', (e) => {
-    const celdaPulsada = e.target.closest('.celda');
-    if (!celdaPulsada) return;
-    inicioX = e.clientX;
-    inicioY = e.clientY;
-    temporizador = setTimeout(() => {
-      ultimaPulsacionLarga = Date.now();
-      navigator.vibrate?.(30);
-      const habito = estado.obtener().habitos.find((h) => h.id === celdaPulsada.closest('.tarjeta-habito').dataset.id);
-      const clave = celdaPulsada.dataset.fecha;
-      const valorAntes = valorDelDia(estado.obtener(), habito, clave);
-      guardarValor(habito, clave, esJustificado(valorAntes) ? undefined : JUSTIFICADO);
-    }, DURACION_PULSACION);
-  });
-  ['pointerup', 'pointerleave', 'pointercancel', 'pointermove'].forEach((tipo) =>
-    contenedor.addEventListener(tipo, (e) => {
-      // Un pequeño temblor del dedo no cancela; arrastrar (scroll) sí.
-      if (tipo === 'pointermove' && Math.hypot(e.clientX - inicioX, e.clientY - inicioY) < 10) return;
-      cancelar();
-    }));
-  // En Android, la pulsación larga abre un menú del navegador: lo evitamos en las celdas.
-  contenedor.addEventListener('contextmenu', (e) => { if (e.target.closest('.celda')) e.preventDefault(); });
 }
 
 // ---------------------------------------------------------

@@ -9,6 +9,7 @@ import { iniciarTema } from './ui/tema.js';
 import { iniciarPantallaHabitos, enganches } from './ui/pantalla-habitos.js';
 import { iniciarMenuPrincipal } from './ui/menu-principal.js';
 import { iniciarFormulario } from './ui/formulario-habito.js';
+import { iniciarFicha } from './ui/ficha-habito.js';
 import { iniciarRutas, irA } from './ui/rutas.js';
 import { puntuacionActual } from './logica/puntuacion.js';
 import { hoy } from './logica/fechas.js';
@@ -17,8 +18,8 @@ async function arrancar() {
   await estado.iniciar();   // leer los datos guardados
 
   // Conectar piezas de la pantalla principal (antes de dibujarla).
-  // Tocar el nombre de un hábito → editarlo (en la Fase 2 abrirá su ficha)
-  enganches.alPulsarHabito = (habito) => irA('editar', habito.id);
+  // Tocar el nombre de un hábito → abrir su ficha con estadísticas
+  enganches.alPulsarHabito = (habito) => irA('habito', habito.id);
   // El anillo de cada hábito muestra su puntuación actual
   enganches.puntuacion = (habito) => {
     const datos = estado.obtener();
@@ -29,6 +30,7 @@ async function arrancar() {
   iniciarMenuPrincipal();
   iniciarPantallaHabitos();
   iniciarFormulario();
+  iniciarFicha();
 
   // Botón + → crear hábito
   document.getElementById('boton-anadir').addEventListener('click', () => irA('nuevo'));

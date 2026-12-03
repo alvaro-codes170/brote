@@ -434,3 +434,296 @@ textarea.entrada {
   image-rendering: pixelated;
   border-radius: 6px;
 }
+
+/* =========================================================
+   Ficha del hábito
+   =========================================================
+   Modo claro: cabecera con el color del hábito y texto blanco.
+   Modo oscuro: cabecera oscura y títulos de sección en color (como en Loop). */
+.ficha__barra,
+.ficha__info {
+  background: light-dark(var(--color-habito), var(--fondo));
+  color: light-dark(#ffffff, var(--texto));
+  border-bottom: none;
+}
+
+.ficha__barra .barra-superior__titulo--pantalla {
+  color: inherit;
+}
+
+.ficha__info {
+  padding: 0 16px 14px 56px;
+}
+
+.ficha__pregunta {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: light-dark(#ffffff, var(--color-habito));
+}
+
+.ficha__detalles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.9;
+}
+
+.ficha__notas {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  white-space: pre-line;
+  opacity: 0.9;
+}
+
+.ficha__contenido {
+  padding-top: var(--hueco);
+  padding-bottom: 32px;
+}
+
+/* Cada bloque de la ficha */
+.bloque {
+  min-width: 0;
+  padding: 14px 12px 12px;
+}
+
+.bloque__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bloque__titulo {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-habito);
+}
+
+.bloque__cabecera .bloque__titulo {
+  margin: 0;
+}
+
+.bloque__ayuda {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+.selector-periodo {
+  min-height: 40px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--texto-suave);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Resumen */
+.resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.resumen__dato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.resumen__dato strong {
+  font-size: 1.2rem;
+  color: var(--color-habito);
+}
+
+.resumen__dato span {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+/* Gráficos */
+.grafico {
+  position: relative;
+  margin-top: 8px;
+}
+
+.grafico__scroll,
+.calendario__scroll {
+  overflow-x: auto;
+  scrollbar-width: none;     /* oculta la barra de desplazamiento (se arrastra con el dedo) */
+}
+
+.grafico__scroll::-webkit-scrollbar,
+.calendario__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.grafico__svg {
+  display: block;
+  margin-left: auto;          /* con pocos datos, el gráfico se pega a la derecha (lo reciente) */
+}
+
+.grafico__guia { stroke: var(--borde); stroke-width: 1; }
+.grafico__base { stroke: var(--texto-tenue); stroke-width: 1; }
+.grafico__linea { fill: none; stroke: var(--color-habito); stroke-width: 2.5; stroke-linejoin: round; }
+.grafico__puntos circle { fill: var(--color-habito); }
+.grafico__barras rect { fill: var(--color-habito); }
+
+.grafico__valor {
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+  fill: var(--color-habito);
+}
+
+.grafico__etiqueta {
+  font-size: 11px;
+  text-anchor: middle;
+  fill: var(--texto-suave);
+}
+
+.grafico__etiqueta--fuerte {
+  font-weight: 700;
+}
+
+/* Etiquetas de % fijas a la izquierda (no se desplazan con el gráfico) */
+.grafico__ejes {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+}
+
+.grafico__ejes span {
+  position: absolute;
+  left: 0;
+  padding: 0 4px;
+  transform: translateY(-50%);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--superficie) 85%, transparent);
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--texto-suave);
+}
+
+/* Calendario */
+.calendario {
+  display: flex;
+  gap: 4px;
+}
+
+.calendario__scroll {
+  display: flex;
+  flex: 1;
+  min-width: 0;            /* sin esto, el calendario se estiraría más que la pantalla */
+  gap: 3px;
+}
+
+.calendario__semana,
+.calendario__dias-semana {
+  display: grid;
+  grid-template-rows: 18px repeat(7, 30px);
+  gap: 3px;
+}
+
+.calendario__mes {
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--texto-suave);
+  width: 30px;
+  overflow: visible;
+}
+
+.calendario__dia {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: var(--superficie-alta);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.72rem;
+}
+
+.calendario__dia.no-toca { background: transparent; color: var(--texto-tenue); }
+.calendario__dia.es-cumplido { background: var(--color-habito); color: var(--superficie); font-weight: 700; }
+.calendario__dia.es-parcial { background: color-mix(in srgb, var(--color-habito) 40%, var(--superficie-alta)); color: var(--texto); }
+.calendario__dia.es-justificado {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--color-habito) 35%, transparent) 0 4px, transparent 4px 8px);
+  color: var(--texto);
+}
+.calendario__dia.es-hoy { outline: 2px solid var(--color-habito); outline-offset: -2px; }
+.calendario__dia.es-futuro { background: transparent; }
+
+.esta-editando .calendario__dia[data-fecha] {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.calendario__dias-semana span {
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+}
+
+/* Rachas: fecha de inicio | barra centrada | fecha de fin */
+.rachas {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.rachas__fecha {
+  font-size: 0.78rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+
+.rachas__fecha--inicio {
+  text-align: right;
+}
+
+.rachas__pista {
+  display: flex;
+  justify-content: center;
+}
+
+.rachas__barra {
+  min-width: 28px;
+  padding: 3px 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-habito) var(--intensidad), var(--superficie-alta));
+  color: var(--superficie);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Frecuencia (puntos) */
+.frecuencia {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frecuencia circle { fill: var(--texto-tenue); }
+.frecuencia circle.con-valor { fill: var(--color-habito); }
+
+.frecuencia text {
+  font-size: 10px;
+  text-anchor: middle;
+  fill: var(--texto-suave);
+}
