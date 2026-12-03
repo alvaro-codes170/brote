@@ -1,0 +1,15 @@
+# Archivos que Git debe ignorar
+
+# Ajustes personales de VS Code
+.vscode/
+
+# Basura de Windows
+Thumbs.db
+desktop.ini
+
+# Dependencias y compilados (los usaremos en la Fase 4)
+node_modules/
+android/app/build/
+
+# Copias de seguridad de datos exportadas (son personales)
+*.backup.json
