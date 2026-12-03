@@ -51,9 +51,11 @@ export function dibujar() {
   const habitos = habitosVisibles();
 
   const cabecera = `
-    <div class="cabecera-dias" aria-hidden="true">
-      <span class="cabecera-dias__titulo">${vista.verArchivados ? 'Archivados' : vista.ordenando ? 'Ordenar' : ''}</span>
-      ${vista.ordenando ? '' : dias.map((c) => `
+    <div class="cabecera-dias">
+      <span class="cabecera-dias__titulo">${vista.verArchivados ? 'Archivados' : vista.ordenando ? 'Ordenar hábitos' : ''}</span>
+      ${vista.ordenando
+        ? '<button class="boton boton--texto cabecera-dias__listo" data-accion="terminar-orden">Listo</button>'
+        : dias.map((c) => `
         <span class="cabecera-dias__dia ${c === claveHoy ? 'es-hoy' : ''}">
           <span>${DIAS_CORTOS[diaSemana(c)]}</span><span>${numeroDia(c)}</span>
         </span>`).join('')}
@@ -141,6 +143,9 @@ async function alHacerClic(evento) {
     enganches.alPulsarHabito(habito);
   } else if (accion === 'subir' || accion === 'bajar') {
     moverHabito(habito, accion === 'subir' ? -1 : 1);
+  } else if (accion === 'terminar-orden') {
+    vista.ordenando = false;
+    dibujar();
   } else if (accion === 'ejemplos') {
     const { cargarEjemplos } = await import('./menu-principal.js');
     cargarEjemplos();

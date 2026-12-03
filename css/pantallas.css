@@ -175,3 +175,250 @@
   justify-content: flex-end;
   padding-right: 4px;
 }
+
+/* =========================================================
+   Pantallas secundarias (formulario, ficha, mascota…)
+   =========================================================
+   Se ponen encima de la lista, ocupando toda la pantalla, con su
+   propio scroll. Así, al volver, la lista sigue donde estaba. */
+.pantalla {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  background: var(--fondo);
+  animation: entrar-pantalla 0.18s ease-out;
+}
+
+@keyframes entrar-pantalla {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+/* Mientras hay una pantalla secundaria, la lista de debajo no se desplaza */
+body.hay-pantalla-secundaria {
+  overflow: hidden;
+}
+
+.barra-superior--pantalla {
+  gap: 4px;
+  padding: 0 12px 0 4px;
+}
+
+.barra-superior__titulo--pantalla {
+  flex: 1;
+  overflow: hidden;
+  color: var(--texto);
+  font-size: 1.2rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Formulario de hábito
+   ========================================================= */
+.formulario {
+  gap: 18px;
+  padding-top: 16px;
+  padding-bottom: 40px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+}
+
+.campo__etiqueta {
+  padding: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-habito, var(--texto-suave));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.campo__ayuda {
+  margin: 4px 8px 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.campo__error {
+  font-size: 0.85rem;
+  color: var(--paleta-rojo);
+}
+
+.campo__error:empty {
+  display: none;
+}
+
+.entrada {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+}
+
+.entrada:focus {
+  border-color: var(--color-habito, var(--marca));
+  outline: none;
+}
+
+textarea.entrada {
+  resize: vertical;
+}
+
+.entrada--corta {
+  width: 72px;
+}
+
+.campo-doble {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.3fr;
+}
+
+.campo-doble .campo {
+  padding-right: 0;
+}
+
+.campo-doble .campo:last-child {
+  padding-right: 8px;
+}
+
+/* Interruptor de dos opciones (Sí/No | Medible) */
+.segmentado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+}
+
+.segmentado input,
+.paleta input,
+.dia-semana input {
+  position: absolute;
+  opacity: 0;          /* el círculo/casilla real se oculta: dibujamos el nuestro */
+  pointer-events: none;
+}
+
+.segmentado span {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  background: var(--superficie);
+  cursor: pointer;
+}
+
+.segmentado input:checked + span {
+  background: var(--color-habito);
+  color: var(--fondo);
+  font-weight: 700;
+}
+
+.segmentado input:disabled + span {
+  cursor: default;
+}
+
+.segmentado input:focus-visible + span {
+  outline: 2px solid var(--marca);
+  outline-offset: -4px;
+}
+
+/* Paleta de colores */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.paleta__color {
+  aspect-ratio: 1;
+  max-width: 48px;
+  border-radius: 50%;
+  background: var(--muestra);
+  cursor: pointer;
+}
+
+.paleta__color:has(input:checked) {
+  box-shadow: 0 0 0 3px var(--fondo), 0 0 0 5px var(--muestra);
+}
+
+.paleta__color:has(input:focus-visible) {
+  outline: 2px solid var(--texto);
+  outline-offset: 4px;
+}
+
+/* Días de la semana (L M X J V S D) */
+.fila-veces {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dia-semana span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: 46px;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--superficie);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dia-semana input:checked + span {
+  border-color: var(--color-habito);
+  background: var(--color-habito);
+  color: var(--fondo);
+}
+
+.dia-semana input:focus-visible + span {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+/* Mostrar solo los campos que tocan según el tipo y la frecuencia */
+.pantalla:not([data-tipo="medible"]) .solo-medible,
+.pantalla:not([data-modo="semanal"]) .solo-semanal,
+.pantalla:not([data-modo="dias"]) .solo-dias {
+  display: none;
+}
+
+.formulario__peligro {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde);
+}
+
+.boton--texto-peligro {
+  color: var(--paleta-rojo);
+}
+
+.cabecera-dias__listo {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
+.cabecera-dias__listo {
+  min-height: 36px;
+  font-size: 0.95rem;
+}
