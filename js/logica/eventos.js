@@ -28,8 +28,10 @@ export function primerDia(habito, registrosHabito, claveHoy) {
 /**
  * Lista de oportunidades por orden de fecha: [{ fecha, valor }]
  * registrosHabito: { "AAAA-MM-DD": valor } de ese hábito.
+ * parcialHoy: si es true, lo hecho hoy a medias (medibles) también cuenta (el juego
+ *             da la XP proporcional en el momento; la puntuación espera al final del día).
  */
-export function oportunidades(habito, registrosHabito = {}, claveHoy) {
+export function oportunidades(habito, registrosHabito = {}, claveHoy, { parcialHoy = false } = {}) {
   const desde = primerDia(habito, registrosHabito, claveHoy);
   if (habito.frecuencia.modo === 'semanal') return oportunidadesSemanales(habito, registrosHabito, desde, claveHoy);
 
@@ -39,7 +41,7 @@ export function oportunidades(habito, registrosHabito = {}, claveHoy) {
     const valor = registrosHabito[c];
     if (esJustificado(valor)) continue;
     const grado = gradoCumplimiento(habito, valor);
-    if (c === claveHoy && grado < 1) continue;        // hoy aún no ha terminado
+    if (c === claveHoy && (parcialHoy ? grado <= 0 : grado < 1)) continue;   // hoy aún no ha terminado
     lista.push({ fecha: c, valor: grado });
   }
   return lista;

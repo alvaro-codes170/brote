@@ -29,6 +29,8 @@ const ARCHIVOS = [
   './js/datos/ejemplos.js',
   './js/datos/estado.js',
   './js/datos/modelo.js',
+  './js/juego/config-juego.js',
+  './js/juego/motor.js',
   './js/logica/cumplimiento.js',
   './js/logica/estadisticas.js',
   './js/logica/eventos.js',
