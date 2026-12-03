@@ -13,4 +13,4 @@ node_modules/
 android/app/build/
 
 # Copias de seguridad de datos exportadas (son personales)
-*.backup.json
+brote-copia-*.json

@@ -11,7 +11,7 @@
 //
 // Si cambias la lista de archivos, sube VERSION para limpiar copias antiguas.
 
-const VERSION = 'brote-v1';
+const VERSION = 'brote-v2';
 
 // Archivos que se guardan nada más instalar, para que funcione sin conexión desde el principio.
 const ARCHIVOS = [
@@ -30,14 +30,20 @@ const ARCHIVOS = [
   './js/datos/estado.js',
   './js/datos/modelo.js',
   './js/logica/cumplimiento.js',
+  './js/logica/estadisticas.js',
   './js/logica/eventos.js',
   './js/logica/fechas.js',
   './js/logica/frecuencia.js',
   './js/logica/puntuacion.js',
   './js/ui/anillo.js',
+  './js/ui/calendario.js',
+  './js/ui/copia-seguridad.js',
   './js/ui/dialogos.js',
+  './js/ui/ficha-habito.js',
   './js/ui/formulario-habito.js',
+  './js/ui/graficos.js',
   './js/ui/iconos.js',
+  './js/ui/marcar.js',
   './js/ui/menu-principal.js',
   './js/ui/pantalla-habitos.js',
   './js/ui/rutas.js',

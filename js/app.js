@@ -7,7 +7,8 @@
 import * as estado from './datos/estado.js';
 import { iniciarTema } from './ui/tema.js';
 import { iniciarPantallaHabitos, enganches } from './ui/pantalla-habitos.js';
-import { iniciarMenuPrincipal } from './ui/menu-principal.js';
+import { iniciarMenuPrincipal, opcionesExtra } from './ui/menu-principal.js';
+import { exportar, importar } from './ui/copia-seguridad.js';
 import { iniciarFormulario } from './ui/formulario-habito.js';
 import { iniciarFicha } from './ui/ficha-habito.js';
 import { iniciarRutas, irA } from './ui/rutas.js';
@@ -25,6 +26,12 @@ async function arrancar() {
     const datos = estado.obtener();
     return puntuacionActual(habito, datos.registros[habito.id], hoy(datos.ajustes.horaCorte));
   };
+
+  // Opciones del menu ⋮
+  opcionesExtra.push(
+    { texto: 'Exportar copia de seguridad', accion: exportar },
+    { texto: 'Importar copia de seguridad', accion: importar },
+  );
 
   iniciarTema();
   iniciarMenuPrincipal();
