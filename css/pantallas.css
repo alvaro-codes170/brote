@@ -1,0 +1,45 @@
+/* =========================================================
+   pantallas.css — la disposición de cada pantalla
+   ========================================================= */
+
+/* ---- Barra superior (se queda fija arriba al hacer scroll) ---- */
+.barra-superior {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-barra);
+  padding: 0 4px 0 16px;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+}
+
+.barra-superior__titulo {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--marca);
+}
+
+.barra-superior__acciones {
+  display: flex;
+}
+
+/* ---- Zona de contenido ----
+   En pantallas anchas (ordenador) no se estira: imita un móvil. */
+.contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hueco);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--hueco);
+}
+
+.aviso-vacio {
+  margin: 32px 16px;
+  text-align: center;
+  color: var(--texto-suave);
+}

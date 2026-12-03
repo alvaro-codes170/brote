@@ -1,0 +1,80 @@
+/* =========================================================
+   base.css — colores, tema claro/oscuro y estilos generales
+   =========================================================
+
+   CÓMO FUNCIONA EL MODO CLARO/OSCURO
+   - Cada color se escribe con light-dark(COLOR_CLARO, COLOR_OSCURO).
+   - El navegador elige uno u otro según "color-scheme":
+       · Por defecto: "light dark" → sigue el modo del móvil.
+       · Si app.js pone data-tema="claro" u "oscuro" en <html>, se fuerza ese.
+   Así cada color se define UNA sola vez, con sus dos versiones juntas.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colores de la interfaz ---- */
+  --fondo:            light-dark(#f4f6f1, #111311);
+  --superficie:       light-dark(#ffffff, #23262a);  /* tarjetas */
+  --superficie-alta:  light-dark(#eef1ea, #2e3237);  /* elementos sobre tarjetas */
+  --texto:            light-dark(#1d211c, #eceee9);
+  --texto-suave:      light-dark(#6b7268, #9aa097);
+  --texto-tenue:      light-dark(#b9beb5, #555a55);  /* las ✗ y los 0 */
+  --borde:            light-dark(#e2e6de, #33373c);
+  --sombra:           light-dark(0 1px 2px rgb(0 0 0 / 0.06), none);
+
+  /* Color de marca de Brote: verde brote */
+  --marca:            light-dark(#2f8f46, #6fcf7f);
+
+  /* ---- Paleta de colores para los hábitos ----
+     En modo oscuro cada color es algo más claro para que se lea bien
+     sobre fondo oscuro (como hace Loop en tus capturas). */
+  --paleta-rojo:     light-dark(#d93f3f, #ff7b72);
+  --paleta-naranja:  light-dark(#e8730c, #ffa657);
+  --paleta-ambar:    light-dark(#c99400, #f2cc60);
+  --paleta-lima:     light-dark(#6e9e1a, #a5d65a);
+  --paleta-verde:    light-dark(#2f8f46, #6fcf7f);
+  --paleta-turquesa: light-dark(#0e9488, #4fd1c5);
+  --paleta-azul:     light-dark(#1f6fd1, #6cb6ff);
+  --paleta-indigo:   light-dark(#4f52c9, #9aa0ff);
+  --paleta-morado:   light-dark(#8a3fc4, #c69bff);
+  --paleta-rosa:     light-dark(#d6266f, #ff7eb6);
+  --paleta-marron:   light-dark(#8b5e3c, #d1a27c);
+  --paleta-gris:     light-dark(#5f6b73, #a7b1b8);
+
+  /* ---- Medidas ---- */
+  --radio: 6px;                 /* esquinas redondeadas de las tarjetas */
+  --hueco: 4px;                 /* separación entre tarjetas (poco relleno) */
+  --alto-barra: 56px;
+  --tamano-toque: 48px;         /* tamaño mínimo cómodo para el dedo */
+
+  /* ---- Tipografía: la del sistema (no hay que descargar nada) ---- */
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Tema forzado por el usuario */
+:root[data-tema="claro"]  { color-scheme: light; }
+:root[data-tema="oscuro"] { color-scheme: dark; }
+
+/* ---- Ajustes generales ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* el ancho incluye el relleno: más fácil de calcular */
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;  /* quita el recuadro azul al tocar en Android */
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}

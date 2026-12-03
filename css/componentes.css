@@ -1,0 +1,76 @@
+/* =========================================================
+   componentes.css — piezas reutilizables (botones, tarjetas…)
+   ========================================================= */
+
+/* ---- Botón redondo con un icono ---- */
+.boton-icono {
+  display: grid;
+  place-items: center;
+  width: var(--tamano-toque);
+  height: var(--tamano-toque);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Resaltar al pasar el ratón, solo en dispositivos con ratón
+   (en el móvil se quedaría "pegado" después de tocar) */
+@media (hover: hover) {
+  .boton-icono:hover {
+    background: var(--superficie-alta);
+  }
+}
+
+.boton-icono:active {
+  transform: scale(0.92);
+}
+
+/* Contorno visible al navegar con teclado (accesibilidad) */
+.boton-icono:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.icono {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;   /* el icono toma el color del texto */
+}
+
+/* ---- Tarjeta genérica ---- */
+.tarjeta {
+  background: var(--superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+/* ---- Tarjeta de hábito ----
+   Cada tarjeta recibe su color en la variable --color-habito. */
+.tarjeta-habito {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 12px;
+}
+
+.tarjeta-habito__nombre {
+  color: var(--color-habito);
+  font-size: 1.05rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;   /* nombres largos acaban en "…" */
+}
+
+/* Anillo de muestra (el de verdad, con la puntuación, llega en el paso 11) */
+.anillo-ejemplo {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(var(--superficie) 55%, transparent 56%),
+    conic-gradient(var(--color-habito) 70%, var(--superficie-alta) 0);
+}

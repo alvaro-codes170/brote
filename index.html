@@ -2,11 +2,74 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Hace que la página use el ancho real del móvil y no se vea "en miniatura" -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Color de la barra del navegador en el móvil (app.js lo cambia según el tema) -->
+  <meta name="theme-color" content="#f4f6f1">
   <title>Brote</title>
+
+  <!-- Los estilos, de lo más general a lo más concreto -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/pantallas.css">
 </head>
 <body>
-  <h1>Brote 🌱</h1>
-  <p>Mi app de hábitos. Paso 1: el proyecto está listo.</p>
+
+  <!-- ===== Barra superior ===== -->
+  <header class="barra-superior">
+    <h1 class="barra-superior__titulo">
+      <span class="logo" aria-hidden="true">🌱</span> Brote
+    </h1>
+
+    <div class="barra-superior__acciones">
+      <!-- Cambiar tema: automático → claro → oscuro -->
+      <button class="boton-icono" id="boton-tema" type="button" aria-label="Cambiar tema">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+          <!-- El dibujo lo pone app.js según el tema activo -->
+          <path id="icono-tema" d=""/>
+        </svg>
+      </button>
+
+      <!-- Añadir hábito (lo haremos funcionar en el paso 7) -->
+      <button class="boton-icono" id="boton-anadir" type="button" aria-label="Añadir hábito">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+        </svg>
+      </button>
+
+      <!-- Menú (más adelante: archivados, copia de seguridad, ajustes) -->
+      <button class="boton-icono" id="boton-menu" type="button" aria-label="Más opciones">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== Contenido principal ===== -->
+  <main class="contenido" id="pantalla-habitos">
+
+    <!--
+      EJEMPLO TEMPORAL: estas dos tarjetas son de prueba, para ver los colores
+      en modo claro y oscuro. En el paso 5 las generará JavaScript a partir de tus datos.
+    -->
+    <article class="tarjeta tarjeta-habito" style="--color-habito: var(--paleta-azul)">
+      <span class="anillo-ejemplo" aria-hidden="true"></span>
+      <span class="tarjeta-habito__nombre">Madrugar</span>
+    </article>
+
+    <article class="tarjeta tarjeta-habito" style="--color-habito: var(--paleta-rosa)">
+      <span class="anillo-ejemplo" aria-hidden="true"></span>
+      <span class="tarjeta-habito__nombre">Meditar</span>
+    </article>
+
+    <p class="aviso-vacio">
+      Aquí aparecerán tus hábitos.<br>
+      Pulsa <strong>+</strong> para crear el primero.
+    </p>
+  </main>
+
+  <!-- type="module" permite usar import/export entre archivos JS -->
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

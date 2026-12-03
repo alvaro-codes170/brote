@@ -1,7 +1,8 @@
 # Archivos que Git debe ignorar
 
-# Ajustes personales de VS Code
+# Ajustes personales de VS Code y de Claude
 .vscode/
+.claude/
 
 # Basura de Windows
 Thumbs.db
