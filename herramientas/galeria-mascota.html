@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de la mascota — Brote</title>
+  <!--
+    Página de ayuda para ver TODOS los dibujos de la mascota a la vez:
+    especies × etapas × expresiones × accesorios.
+    Ábrela con Live Server: /herramientas/galeria-mascota.html
+  -->
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f1; color: #1d211c; margin: 16px; }
+    body.oscuro { background: #111311; color: #eceee9; }
+    h2 { margin: 24px 0 8px; }
+    .fila { display: flex; flex-wrap: wrap; gap: 12px; }
+    figure { margin: 0; text-align: center; font-size: 12px; }
+    canvas { width: 96px; height: 96px; image-rendering: pixelated; background: rgb(128 128 128 / 0.12); border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <button onclick="document.body.classList.toggle('oscuro')">Cambiar fondo</button>
+  <div id="galeria"></div>
+  <script type="module">
+    import { pintarMascota, ESPECIES } from '../js/juego/mascota/sprites.js';
+
+    const etapas = ['huevo', 'cria', 'joven', 'adulto', 'final'];
+    const expresiones = ['contenta', 'normal', 'cansada', 'debil'];
+    const atributos = ['fuerza', 'inteligencia', 'espiritu', 'carisma', 'disciplina'];
+    const galeria = document.getElementById('galeria');
+
+    function figura(apariencia, texto) {
+      const f = document.createElement('figure');
+      const c = document.createElement('canvas');
+      pintarMascota(c, apariencia);
+      f.append(c, Object.assign(document.createElement('figcaption'), { textContent: texto }));
+      return f;
+    }
+
+    for (const [especie, datos] of Object.entries(ESPECIES)) {
+      const titulo = Object.assign(document.createElement('h2'), { textContent: `${datos.nombre} (${especie})` });
+      const filaEtapas = Object.assign(document.createElement('div'), { className: 'fila' });
+      etapas.forEach((etapa) => filaEtapas.append(figura({ especie, etapa, expresion: 'contenta' }, etapa)));
+      filaEtapas.append(figura({ especie, etapa: 'huevo', grietas: true }, 'huevo (grietas)'));
+      const filaExpr = Object.assign(document.createElement('div'), { className: 'fila' });
+      expresiones.forEach((expresion) => filaExpr.append(figura({ especie, etapa: 'adulto', expresion }, expresion)));
+      const filaAcc = Object.assign(document.createElement('div'), { className: 'fila' });
+      atributos.forEach((atributo) => filaAcc.append(figura({ especie, etapa: 'joven', expresion: 'normal', atributo }, atributo)));
+      atributos.forEach((atributo) => filaAcc.append(figura({ especie, etapa: 'final', expresion: 'contenta', atributo }, `final + ${atributo}`)));
+      galeria.append(titulo, filaEtapas, filaExpr, filaAcc);
+    }
+  </script>
+</body>
+</html>

@@ -48,6 +48,29 @@ export function avisar(titulo, mensaje = '') {
   });
 }
 
+/** Pide un texto corto (p. ej. el nombre de la mascota). Devuelve el texto o null. */
+export function pedirTexto({ titulo, valor = '', placeholder = '', maximo = 20 }) {
+  return new Promise((resolver) => {
+    const d = crearDialogo(`
+      <form method="dialog" class="dialogo__caja">
+        <h2 class="dialogo__titulo">${escapar(titulo)}</h2>
+        <input class="entrada" name="texto" maxlength="${maximo}" value="${escapar(valor)}"
+               placeholder="${escapar(placeholder)}" autocomplete="off">
+        <div class="dialogo__botones">
+          <button class="boton boton--texto" value="">Cancelar</button>
+          <button class="boton boton--principal" value="ok">Aceptar</button>
+        </div>
+      </form>`);
+    const input = d.querySelector('input');
+    input.focus();
+    input.select();
+    d.addEventListener('close', () => {
+      const texto = input.value.trim();
+      resolver(d.returnValue === 'ok' && texto ? texto : null);
+    });
+  });
+}
+
 /**
  * Pide una cantidad para un hábito medible.
  * Devuelve: { accion: 'guardar', cantidad } | { accion: 'justificar' } | { accion: 'borrar' } | null (cancelado)

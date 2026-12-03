@@ -46,7 +46,9 @@ export function datosIniciales() {
     juego: {             // se usará en la Fase 3
       nombreMascota: null,
       especie: null,
-      inicio: null,
+      inicio: null,      // día en que nació la mascota (la partida cuenta desde ahí)
+      etapaVista: 0,     // última etapa que has visto (para la animación de evolución)
+      nivelVisto: 1,     // último nivel avisado
       vacaciones: [],    // [{ desde: "AAAA-MM-DD", hasta: "AAAA-MM-DD" | null }]
     },
   };
@@ -74,6 +76,7 @@ export function crearHabito(campos = {}) {
     notas: '',
     recordatorio: null,        // Fase 4: { hora: "08:00", dias: [0..6] }
     archivado: false,
+    archivadoDesde: null,      // día en que se archivó (desde ahí no cuenta para el juego)
     orden: 0,
     creado: null,              // clave del día en que se creó
     ...campos,

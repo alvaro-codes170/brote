@@ -180,3 +180,128 @@
 @media (hover: hover) {
   .menu__opcion:hover { background: var(--superficie-alta); }
 }
+
+/* =========================================================
+   Pixel art y juego
+   ========================================================= */
+/* "pixelated": al agrandar el dibujo de 32×32, los píxeles se ven nítidos */
+.pixel {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Mini mascota de la barra superior */
+.mini-mascota {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--tamano-toque);
+  height: var(--tamano-toque);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mini-mascota canvas {
+  width: 36px;
+  height: 36px;
+  animation: botar 1.2s steps(2) infinite;
+}
+
+.mini-mascota.es-debil canvas {
+  animation-duration: 2.4s;
+}
+
+.mini-mascota.sin-mascota canvas {
+  animation: tambalear 1.6s ease-in-out infinite;
+}
+
+.mini-mascota__vida {
+  position: absolute;
+  bottom: 3px;
+  left: 10px;
+  right: 10px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--superficie-alta);
+  overflow: hidden;
+}
+
+.mini-mascota__vida::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--vida, 100%);
+  background: var(--vida-color, #4caf50);
+  transition: width 0.4s;
+}
+
+.mini-mascota__vida[data-nivel="media"] { --vida-color: #f2b33d; }
+.mini-mascota__vida[data-nivel="baja"]  { --vida-color: #e5484d; }
+.mini-mascota.sin-mascota .mini-mascota__vida { display: none; }
+
+@keyframes botar {
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes tambalear {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+/* "+10 XP" que sube y desaparece */
+.texto-flotante {
+  position: fixed;
+  z-index: 100;
+  transform: translate(-50%, 0);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 0 var(--fondo), 0 -1px 0 var(--fondo), 1px 0 0 var(--fondo), -1px 0 0 var(--fondo);
+  pointer-events: none;
+  animation: subir-xp 1s ease-out forwards;
+}
+
+@keyframes subir-xp {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to   { opacity: 0; transform: translate(-50%, -36px); }
+}
+
+/* Aviso abajo */
+.aviso {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  max-width: min(92vw, 420px);
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: var(--texto);
+  color: var(--fondo);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.25);
+  transform: translateX(-50%);
+  animation: aparecer-aviso 0.25s ease-out;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+button.aviso { cursor: pointer; }
+
+.aviso--saliendo {
+  opacity: 0;
+  transform: translate(-50%, 12px);
+}
+
+@keyframes aparecer-aviso {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+}
+
+.boton--ancho {
+  width: 100%;
+  margin-top: 8px;
+}

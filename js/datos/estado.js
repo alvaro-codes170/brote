@@ -29,6 +29,12 @@ export function cambiar(funcion) {
   oyentes.forEach((oyente) => oyente(datos));
 }
 
+/** Como cambiar(), pero sin avisar a las pantallas (para datos internos que no se ven). */
+export function cambiarEnSilencio(funcion) {
+  funcion(datos);
+  almacen.guardar(datos);
+}
+
 /** Sustituye TODOS los datos (se usará al importar una copia de seguridad). */
 export function reemplazar(nuevos) {
   datos = normalizar(nuevos);

@@ -11,6 +11,8 @@ import { iniciarMenuPrincipal, opcionesExtra } from './ui/menu-principal.js';
 import { exportar, importar } from './ui/copia-seguridad.js';
 import { iniciarFormulario } from './ui/formulario-habito.js';
 import { iniciarFicha } from './ui/ficha-habito.js';
+import { iniciarPantallaMascota } from './ui/pantalla-mascota.js';
+import { iniciarJuegoUi } from './ui/juego-ui.js';
 import { iniciarRutas, irA } from './ui/rutas.js';
 import { puntuacionActual } from './logica/puntuacion.js';
 import { hoy } from './logica/fechas.js';
@@ -31,6 +33,7 @@ async function arrancar() {
   opcionesExtra.push(
     { texto: 'Exportar copia de seguridad', accion: exportar },
     { texto: 'Importar copia de seguridad', accion: importar },
+    { texto: 'Mi mascota', accion: () => irA('mascota') },
   );
 
   iniciarTema();
@@ -38,6 +41,8 @@ async function arrancar() {
   iniciarPantallaHabitos();
   iniciarFormulario();
   iniciarFicha();
+  iniciarPantallaMascota();
+  iniciarJuegoUi();
 
   // Botón + → crear hábito
   document.getElementById('boton-anadir').addEventListener('click', () => irA('nuevo'));

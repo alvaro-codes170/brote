@@ -727,3 +727,308 @@ textarea.entrada {
   text-anchor: middle;
   fill: var(--texto-suave);
 }
+
+/* =========================================================
+   Mi mascota
+   ========================================================= */
+/* En la pantalla de la mascota, los títulos usan el verde de la marca */
+.mascota {
+  --color-habito: var(--marca);
+}
+
+.mascota__contenido {
+  padding-top: var(--hueco);
+  padding-bottom: 32px;
+}
+
+.bloque__texto {
+  margin: 0 0 12px;
+  color: var(--texto-suave);
+}
+
+/* Escena: un pequeño "escenario" retro donde vive la mascota */
+.escena {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 260px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--aura) 35%, transparent), transparent 55%),
+    linear-gradient(light-dark(#dff3ff, #1b2430), light-dark(#f4f6f1, #23262a));
+}
+
+.escena__mascota {
+  z-index: 1;
+  margin-top: 10px;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--aura) 70%, transparent));
+}
+
+.mascota__lienzo {
+  display: block;
+  width: 192px;
+  height: 192px;
+  animation: botar-grande 1.2s steps(2) infinite;
+}
+
+.expresion-cansada .mascota__lienzo { animation-duration: 1.8s; }
+.expresion-debil .mascota__lienzo { animation-duration: 2.6s; }
+
+@keyframes botar-grande {
+  50% { transform: translateY(-6px); }
+}
+
+.escena__suelo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 12px, rgb(0 0 0 / 0.06) 12px 24px),
+    light-dark(#b9e3a6, #2c3a2c);
+  border-top: 4px solid light-dark(#8ccf72, #3d5a3a);
+}
+
+.escena__vacaciones {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--superficie);
+  font-size: 0.85rem;
+}
+
+.escena__mensaje {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--superficie);
+  font-weight: 800;
+  text-align: center;
+  color: var(--texto);
+  animation: aparecer-aviso 0.4s ease-out;
+}
+
+/* Animación de evolución: destellos blancos y crecer */
+.evolucionando .mascota__lienzo {
+  animation: evolucionar 2.6s ease-in-out;
+}
+
+@keyframes evolucionar {
+  0%   { filter: brightness(1); transform: scale(1); }
+  15%  { filter: brightness(4); }
+  25%  { filter: brightness(1); }
+  40%  { filter: brightness(5); transform: scale(1.1); }
+  50%  { filter: brightness(1); }
+  58%  { filter: brightness(8) saturate(0); transform: scale(1.2); }
+  70%  { filter: brightness(1); transform: scale(0.95); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+.ficha-mascota {
+  text-align: center;
+}
+
+.ficha-mascota__nombre {
+  margin: 0;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+}
+
+.ficha-mascota__detalle {
+  margin: 2px 0 14px;
+  color: var(--texto-suave);
+}
+
+.ficha-mascota__hoy {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+/* Barras de vida y experiencia, estilo retro (con bloques) */
+.barra-estado {
+  margin-bottom: 12px;
+}
+
+.barra-estado__textos {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.barra-estado__pista {
+  height: 14px;
+  padding: 2px;
+  border: 2px solid var(--texto);
+  border-radius: 3px;
+  background: var(--superficie-alta);
+}
+
+.barra-estado__relleno {
+  display: block;
+  height: 100%;
+  background-image: repeating-linear-gradient(90deg, transparent 0 6px, rgb(0 0 0 / 0.15) 6px 8px);
+  transition: width 0.5s steps(8);
+}
+
+.barra-estado__relleno--alta  { background-color: #4caf50; }
+.barra-estado__relleno--media { background-color: #f2b33d; }
+.barra-estado__relleno--baja  { background-color: #e5484d; }
+.barra-estado__relleno--xp    { background-color: #6c8cff; }
+
+/* Atributos */
+.atributos {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.atributos__nombre { font-size: 0.9rem; }
+.atributos__nombre.es-dominante { font-weight: 800; }
+.atributos__nombre.es-dominante::after { content: " ★"; color: #f2b33d; }
+
+.atributos__pista {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--superficie-alta);
+  overflow: hidden;
+}
+
+.atributos__pista span {
+  display: block;
+  height: 100%;
+  transition: width 0.5s;
+}
+
+.atributos__valor {
+  min-width: 2.5em;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Interruptor (vacaciones) */
+.interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.interruptor small {
+  color: var(--texto-suave);
+}
+
+.interruptor input {
+  flex: none;
+  appearance: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  background: var(--superficie-alta);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.interruptor input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--superficie);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.3);
+  transition: transform 0.2s;
+}
+
+.interruptor input:checked { background: var(--marca); }
+.interruptor input:checked::after { transform: translateX(20px); }
+
+.como-funciona {
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.como-funciona summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: var(--marca);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.como-funciona ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  color: var(--texto-suave);
+}
+
+/* Elegir especie */
+.eleccion__especies {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.eleccion__especie {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 2px solid var(--borde);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.eleccion__especie input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eleccion__especie:has(input:checked) {
+  border-color: var(--marca);
+  background: color-mix(in srgb, var(--marca) 10%, transparent);
+}
+
+.eleccion__especie:has(input:focus-visible) {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+
+.eleccion__especie canvas {
+  width: 80px;
+  height: 80px;
+}
+
+.eleccion__especie span {
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+}
+
+.eleccion .campo {
+  padding: 0;
+}

@@ -27,6 +27,12 @@
     </h1>
 
     <div class="barra-superior__acciones">
+      <!-- Mini mascota: tócala para ir a "Mi mascota" (la dibuja js/ui/juego-ui.js) -->
+      <button class="mini-mascota" id="mini-mascota" type="button" aria-label="Mi mascota">
+        <canvas class="pixel" width="32" height="32"></canvas>
+        <span class="mini-mascota__vida"></span>
+      </button>
+
       <!-- Cambiar tema: automático → claro → oscuro -->
       <button class="boton-icono" id="boton-tema" type="button" aria-label="Cambiar tema">
         <svg class="icono" viewBox="0 0 24 24" aria-hidden="true">

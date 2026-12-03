@@ -28,6 +28,8 @@ export function guardarValor(habito, clave, valor) {
  * elemento: la casilla tocada (para colocar la animación de +XP encima).
  */
 export async function tocarDia(habito, clave, elemento) {
+  // Guardamos dónde está la casilla ahora: al guardar, la lista se redibuja y la casilla se sustituye.
+  const posicion = elemento?.getBoundingClientRect();
   const valorAntes = valorDelDia(estado.obtener(), habito, clave);
 
   if (habito.tipo === 'sino') {
@@ -47,7 +49,7 @@ export async function tocarDia(habito, clave, elemento) {
   }
 
   const valorDespues = valorDelDia(estado.obtener(), habito, clave);
-  alMarcar.funcion({ habito, clave, valorAntes, valorDespues, elemento });
+  alMarcar.funcion({ habito, clave, valorAntes, valorDespues, posicion });
 }
 
 /** Pulsación larga: marcar / desmarcar el día como "justificado". */

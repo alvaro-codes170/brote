@@ -170,6 +170,7 @@ function mostrar(id) {
       estado.cambiar((d) => {
         const x = d.habitos.find((y) => y.id === existente.id);
         x.archivado = !x.archivado;
+        x.archivadoDesde = x.archivado ? hoy(d.ajustes.horaCorte) : null;
       });
       volver();
     }
