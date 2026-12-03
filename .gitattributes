@@ -1,3 +1,5 @@
 # Guardar los archivos de texto con finales de línea LF (evita avisos en Windows)
 * text=auto eol=lf
 *.png binary
+*.bat text eol=crlf
+*.jar binary
