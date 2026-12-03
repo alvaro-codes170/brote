@@ -1,3 +1,10 @@
+// Descarga automática de Java: algunos complementos de Capacitor piden
+// exactamente Java 21 (jvmToolchain(21)) y Android Studio trae otra versión.
+// Con este complemento, Gradle baja Java 21 la primera vez y lo reutiliza.
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 include ':app'
 
 apply from: 'capacitor.settings.gradle'
