@@ -11,7 +11,7 @@
 //
 // Si cambias la lista de archivos, sube VERSION para limpiar copias antiguas.
 
-const VERSION = 'brote-v3';
+const VERSION = 'brote-v4';
 
 // Archivos que se guardan nada más instalar, para que funcione sin conexión desde el principio.
 const ARCHIVOS = [
@@ -25,6 +25,7 @@ const ARCHIVOS = [
   './iconos/icono-192.png',
   './iconos/icono-512.png',
   './js/app.js',
+  './js/plataforma.js',
   './js/datos/almacen.js',
   './js/datos/ejemplos.js',
   './js/datos/estado.js',
@@ -53,6 +54,7 @@ const ARCHIVOS = [
   './js/ui/menu-principal.js',
   './js/ui/pantalla-habitos.js',
   './js/ui/pantalla-mascota.js',
+  './js/ui/recordatorios.js',
   './js/ui/rutas.js',
   './js/ui/tema.js',
 ];

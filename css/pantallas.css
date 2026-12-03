@@ -398,7 +398,8 @@ textarea.entrada {
 /* Mostrar solo los campos que tocan según el tipo y la frecuencia */
 .pantalla:not([data-tipo="medible"]) .solo-medible,
 .pantalla:not([data-modo="semanal"]) .solo-semanal,
-.pantalla:not([data-modo="dias"]) .solo-dias {
+.pantalla:not([data-modo="dias"]) .solo-dias,
+.pantalla:not([data-recordatorio="si"]) .solo-recordatorio {
   display: none;
 }
 
@@ -1031,4 +1032,8 @@ textarea.entrada {
 
 .eleccion .campo {
   padding: 0;
+}
+
+.entrada--hora {
+  width: 120px;
 }

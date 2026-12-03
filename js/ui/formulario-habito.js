@@ -7,6 +7,7 @@ import { hoy, DIAS_INICIAL, DIAS_LARGOS } from '../logica/fechas.js';
 import { ICONOS, escapar } from './iconos.js';
 import { confirmar } from './dialogos.js';
 import { registrarPantalla, volver } from './rutas.js';
+import { esNativo } from '../plataforma.js';
 
 const NOMBRES_COLOR = {
   rojo: 'Rojo', naranja: 'Naranja', ambar: 'Ámbar', lima: 'Lima', verde: 'Verde', turquesa: 'Turquesa',
@@ -132,6 +133,32 @@ function mostrar(id) {
         <span class="campo__error" data-error="frecuencia"></span>
       </fieldset>
 
+      <fieldset class="campo">
+        <legend class="campo__etiqueta">Recordatorio</legend>
+        <label class="interruptor">
+          <span>Avisarme para hacerlo<br><small>${esNativo()
+            ? 'Recibirás una notificación a esa hora.'
+            : 'Las notificaciones funcionan en la app Android (Fase 4).'}</small></span>
+          <input type="checkbox" name="conRecordatorio" ${h.recordatorio ? 'checked' : ''}>
+        </label>
+        <div class="solo-recordatorio">
+          <div class="fila-veces">
+            <span>A las</span>
+            <input class="entrada entrada--hora" name="horaRecordatorio" type="time" value="${h.recordatorio?.hora || '20:00'}">
+          </div>
+          <div class="dias-semana">
+            ${DIAS_INICIAL.map((letra, i) => `
+              <label class="dia-semana" title="${DIAS_LARGOS[i]}">
+                <input type="checkbox" name="diasRecordatorio" value="${i}"
+                       ${(h.recordatorio?.dias || [0, 1, 2, 3, 4, 5, 6]).includes(i) ? 'checked' : ''}
+                       aria-label="Avisar el ${DIAS_LARGOS[i]}">
+                <span>${letra}</span>
+              </label>`).join('')}
+          </div>
+          <span class="campo__error" data-error="recordatorio"></span>
+        </div>
+      </fieldset>
+
       <label class="campo">
         <span class="campo__etiqueta">Notas (opcional)</span>
         <textarea class="entrada" name="notas" rows="3" maxlength="500">${escapar(h.notas)}</textarea>
@@ -153,6 +180,7 @@ function mostrar(id) {
     const modo = form.modo.value;
     seccion.dataset.tipo = tipo;
     seccion.dataset.modo = modo;
+    seccion.dataset.recordatorio = form.conRecordatorio.checked ? 'si' : 'no';
     seccion.style.setProperty('--color-habito', colorCss(form.color.value));
   };
   form.addEventListener('change', actualizarVisibles);
@@ -219,6 +247,14 @@ function guardar(form, existente) {
     frecuencia = dias.length === 7 ? { modo: 'diaria' } : { modo, dias };
   }
 
+  let recordatorio = null;
+  if (valores.get('conRecordatorio')) {
+    const dias = valores.getAll('diasRecordatorio').map(Number).sort();
+    const hora = valores.get('horaRecordatorio') || '20:00';
+    if (dias.length === 0) errores.recordatorio = 'Marca al menos un día para el aviso.';
+    recordatorio = { hora, dias };
+  }
+
   // Mostrar (o limpiar) los mensajes de error.
   form.querySelectorAll('[data-error]').forEach((el) => { el.textContent = errores[el.dataset.error] || ''; });
   if (Object.keys(errores).length) return;
@@ -230,6 +266,7 @@ function guardar(form, existente) {
     categoria: valores.get('categoria'),
     frecuencia,
     notas: valores.get('notas').trim(),
+    recordatorio,
   };
   if (tipo === 'medible') {
     Object.assign(campos, {

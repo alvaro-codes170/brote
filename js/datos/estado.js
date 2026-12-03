@@ -42,6 +42,15 @@ export function reemplazar(nuevos) {
   oyentes.forEach((oyente) => oyente(datos));
 }
 
+/**
+ * Vuelve a leer los datos guardados (p. ej. al volver a la app: un widget
+ * de la pantalla de inicio puede haber marcado un hábito mientras tanto).
+ */
+export async function recargar() {
+  datos = normalizar(await almacen.cargar());
+  oyentes.forEach((oyente) => oyente(datos));
+}
+
 /** Registra una función que se ejecutará cada vez que cambien los datos. */
 export function alCambiar(oyente) {
   oyentes.add(oyente);

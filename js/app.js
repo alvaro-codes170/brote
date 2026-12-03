@@ -13,6 +13,9 @@ import { iniciarFormulario } from './ui/formulario-habito.js';
 import { iniciarFicha } from './ui/ficha-habito.js';
 import { iniciarPantallaMascota } from './ui/pantalla-mascota.js';
 import { iniciarJuegoUi } from './ui/juego-ui.js';
+import { iniciarRecordatorios } from './ui/recordatorios.js';
+import { esNativo, complemento } from './plataforma.js';
+import { cambiarGuardarArchivo } from './ui/copia-seguridad.js';
 import { iniciarRutas, irA } from './ui/rutas.js';
 import { puntuacionActual } from './logica/puntuacion.js';
 import { hoy } from './logica/fechas.js';
@@ -48,7 +51,28 @@ async function arrancar() {
   document.getElementById('boton-anadir').addEventListener('click', () => irA('nuevo'));
 
   iniciarRutas();
-  registrarServiceWorker();
+
+  if (esNativo()) prepararAppAndroid();
+  else registrarServiceWorker();
+}
+
+// Solo en la app Android (Capacitor)
+function prepararAppAndroid() {
+  iniciarRecordatorios();
+
+  // Exportar la copia: se guarda en un archivo temporal y se abre el menú "Compartir"
+  // de Android (para guardarla en Drive, enviarla por correo, a Archivos…).
+  cambiarGuardarArchivo(async (nombre, texto) => {
+    const archivo = await complemento('Filesystem').writeFile({
+      path: nombre, data: texto, directory: 'CACHE', encoding: 'utf8',
+    });
+    await complemento('Share').share({ title: 'Copia de seguridad de Brote', files: [archivo.uri] });
+  });
+
+  // Al volver a la app, releer los datos (un widget puede haberlos cambiado).
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) estado.recargar();
+  });
 }
 
 // Instala el service worker (sw.js) para que la app funcione sin internet.

@@ -1,20 +1,31 @@
 // =========================================================
 // almacen.js — EL ÚNICO archivo que lee y escribe los datos
 // =========================================================
-// Ahora guarda en localStorage (la pequeña memoria del navegador).
-// En la Fase 4 (app Android) cambiaremos SOLO este archivo para guardar
-// en el almacenamiento nativo del móvil; el resto de la app no se enterará.
+// · En el navegador: localStorage (la pequeña memoria del navegador).
+// · En la app Android: el complemento "Preferences" de Capacitor, que guarda
+//   en el almacenamiento nativo del móvil (SharedPreferences). Es más fiable
+//   y, además, los widgets de la pantalla de inicio (Fase 5) pueden leerlo.
 //
-// Las funciones son "async" (devuelven una promesa) aunque localStorage
-// es instantáneo: el almacenamiento de Android no lo es, y así no habrá
-// que cambiar el resto del código cuando lo usemos.
+// El resto de la app no sabe cuál se usa: solo llama a cargar() y guardar().
+// Las funciones son "async" porque el almacenamiento nativo tarda un poquito.
+
+import { complemento } from '../plataforma.js';
 
 const CLAVE = 'brote-datos';
 
 /** Devuelve los datos guardados, o null si no hay nada (primera vez). */
 export async function cargar() {
-  const texto = localStorage.getItem(CLAVE);
+  const preferencias = complemento('Preferences');
+  let texto;
+  if (preferencias) {
+    texto = (await preferencias.get({ key: CLAVE })).value;
+    // Por si la app guardó antes en localStorage, lo aprovechamos una vez.
+    if (!texto) texto = localStorage.getItem(CLAVE);
+  } else {
+    texto = localStorage.getItem(CLAVE);
+  }
   if (!texto) return null;
+
   try {
     return JSON.parse(texto);
   } catch (error) {
@@ -27,5 +38,14 @@ export async function cargar() {
 
 /** Guarda todos los datos. */
 export async function guardar(datos) {
-  localStorage.setItem(CLAVE, JSON.stringify(datos));
+  const texto = JSON.stringify(datos);
+  const preferencias = complemento('Preferences');
+  if (preferencias) await preferencias.set({ key: CLAVE, value: texto });
+  else localStorage.setItem(CLAVE, texto);
+}
+
+/** Guarda un dato suelto (p. ej. lo que necesitan los widgets). */
+export async function guardarExtra(clave, valor) {
+  const preferencias = complemento('Preferences');
+  if (preferencias) await preferencias.set({ key: clave, value: valor });
 }
