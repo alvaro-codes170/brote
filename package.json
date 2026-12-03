@@ -1,0 +1,10 @@
+{
+  "name": "brote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App de hábitos con mascota pixel art",
+  "type": "module",
+  "scripts": {
+    "test": "node --test pruebas/"
+  }
+}
